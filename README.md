@@ -86,10 +86,10 @@ To change the app in a slot, tap **Replace**. To free a slot, tap the remove but
 
 Prebuilt APKs are attached to the Releases page of this repository.
 
-Download the latest `Tap-2.0.apk` and install it on the device, or use ADB:
+Download the latest `Tap-0.1.apk` and install it on the device, or use ADB:
 
 ```powershell
-adb install -r Tap-2.0.apk
+adb install -r Tap-0.1.apk
 ```
 
 The published APK is signed with the Android debug key, which is normal for development builds. Because of that, installing a future build signed with a different key may require uninstalling the previous copy first.
@@ -162,7 +162,7 @@ docs/
 - Language: Kotlin 2.4.21.
 - UI: Jetpack Compose with Material 3 (Compose BOM 2026.12.00), `androidx.activity:activity-compose` 1.13.1, `androidx.core:core-ktx` 1.19.1.
 - SDK levels: `minSdk 26`, `targetSdk 37`, `compileSdk 37` with minor API level 1.
-- Version: `versionName "2.0"`, `versionCode 2`.
+- Version: `versionName "0.1"`, `versionCode 2`.
 - Package and namespace: `dev.wafla.tap`.
 - Permissions: none. Tap does not request internet access.
 - Storage: local `SharedPreferences` only (`quick_launch_slots`).
