@@ -8,7 +8,11 @@ Tap is a small Android utility that puts your favourite apps one swipe away. Pic
 
 Tap is built with Kotlin and Jetpack Compose using Material 3. On Android 12 and newer the interface follows the system dynamic colour palette (Material You), and in dark mode it uses the dark colour scheme. The app contains no ads, no analytics, no network access and requests no permissions.
 
-![Tap quick settings tiles](docs/screenshot.png)
+<p align="center">
+  <img src="docs/screenshot-apps.png" alt="Tap app screen with configured slots" width="45%">
+  &nbsp;&nbsp;
+  <img src="docs/screenshot-tiles.png" alt="Tap tiles in Quick Settings" width="45%">
+</p>
 
 ## Android compatibility
 
@@ -149,7 +153,8 @@ artwork/
   tap-logo.svg                         Source logo
 docs/
   logo.png                             Logo used in this README
-  screenshot.png                       Screenshot used in this README
+  screenshot-apps.png                  Screenshot of the app slots screen
+  screenshot-tiles.png                 Screenshot of the tiles in Quick Settings
 ```
 
 ## Technical details
