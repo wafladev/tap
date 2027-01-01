@@ -82,10 +82,10 @@ To change the app in a slot, tap **Replace**. To free a slot, tap the remove but
 
 Prebuilt APKs are attached to the Releases page of this repository.
 
-Download the latest `Tap-2.0-debug.apk` and install it on the device, or use ADB:
+Download the latest `Tap-2.0.apk` and install it on the device, or use ADB:
 
 ```powershell
-adb install -r Tap-2.0-debug.apk
+adb install -r Tap-2.0.apk
 ```
 
 The published APK is signed with the Android debug key, which is normal for development builds. Because of that, installing a future build signed with a different key may require uninstalling the previous copy first.
