@@ -2,54 +2,54 @@
 <resources>
     <string name="app_name">Tap</string>
 
-    <!-- Главный экран -->
-    <string name="home_empty_title">Пока пусто</string>
-    <string name="home_empty_text">Добавьте приложения — в шторке появятся плитки с их иконками. Одно касание, чтобы открыть нужное.</string>
-    <string name="home_add_app">Добавить приложение</string>
-    <string name="home_fab_add">Добавить</string>
-    <string name="home_how_title">Как включить плитку</string>
-    <string name="home_how_text">Нажмите «В шторку» — Android сам предложит добавить плитку с иконкой и названием приложения.</string>
-    <string name="slot_tile_name">Плитка «Запуск %1$d»</string>
-    <string name="action_to_shade">В шторку</string>
-    <string name="action_replace">Заменить</string>
-    <string name="action_remove">Убрать</string>
-    <string name="action_undo">Вернуть</string>
+    <!-- Home screen -->
+    <string name="home_empty_title">Nothing here yet</string>
+    <string name="home_empty_text">Add apps and tiles with their icons will appear in the Quick Settings shade. One tap opens what you need.</string>
+    <string name="home_add_app">Add app</string>
+    <string name="home_fab_add">Add</string>
+    <string name="home_how_title">How to add a tile</string>
+    <string name="home_how_text">Tap “Add to shade” and Android will offer to add a tile with the app’s icon and name.</string>
+    <string name="slot_tile_name">Tile “Launch %1$d”</string>
+    <string name="action_to_shade">Add to shade</string>
+    <string name="action_replace">Replace</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_undo">Undo</string>
 
-    <!-- Выбор приложения -->
-    <string name="cd_back">Назад</string>
-    <string name="picker_title_add">Выбрать приложение</string>
-    <string name="picker_title_replace">Заменить приложение</string>
-    <string name="picker_search">Поиск приложения</string>
-    <string name="picker_clear_search">Очистить поиск</string>
-    <string name="picker_loading">Загружаем приложения…</string>
-    <string name="picker_not_found_title">Ничего не найдено</string>
-    <string name="picker_not_found_text">Попробуйте изменить запрос.</string>
-    <string name="picker_current">Сейчас выбрано</string>
+    <!-- App picker -->
+    <string name="cd_back">Back</string>
+    <string name="picker_title_add">Choose an app</string>
+    <string name="picker_title_replace">Replace app</string>
+    <string name="picker_search">Search apps</string>
+    <string name="picker_clear_search">Clear search</string>
+    <string name="picker_loading">Loading apps…</string>
+    <string name="picker_not_found_title">Nothing found</string>
+    <string name="picker_not_found_text">Try a different search.</string>
+    <string name="picker_current">Currently selected</string>
 
-    <!-- Сообщения -->
-    <string name="msg_added">«%1$s» добавлено</string>
-    <string name="msg_replaced">«%1$s» заменено</string>
-    <string name="msg_removed">«%1$s» убрано</string>
-    <string name="msg_tile_added">Плитка добавлена в шторку</string>
-    <string name="msg_tile_already">Плитка уже в шторке</string>
-    <string name="msg_tile_dismissed">Плитка не добавлена. Нажмите «В шторку» ещё раз.</string>
-    <string name="msg_tile_error">Не получилось показать запрос — добавьте плитку вручную.</string>
+    <!-- Messages -->
+    <string name="msg_added">“%1$s” added</string>
+    <string name="msg_replaced">“%1$s” replaced</string>
+    <string name="msg_removed">“%1$s” removed</string>
+    <string name="msg_tile_added">Tile added to the shade</string>
+    <string name="msg_tile_already">Tile is already in the shade</string>
+    <string name="msg_tile_dismissed">Tile was not added. Tap “Add to shade” again.</string>
+    <string name="msg_tile_error">Could not show the request. Add the tile manually.</string>
 
-    <!-- Ручная инструкция -->
-    <string name="manual_dialog_title">Добавьте плитку вручную</string>
-    <string name="manual_dialog_text">1. Опустите шторку и нажмите «Изменить» (карандаш).\n2. Найдите плитку «Запуск %1$d» и перетащите её в активные.\n\nПосле добавления она подпишется именем приложения и покажет его иконку.</string>
-    <string name="manual_dialog_ok">Понятно</string>
+    <!-- Manual instructions -->
+    <string name="manual_dialog_title">Add the tile manually</string>
+    <string name="manual_dialog_text">1. Open the Quick Settings shade and tap “Edit” (pencil).\n2. Find the tile “Launch %1$d” and drag it into the active tiles.\n\nOnce added, it will show the app’s name and icon.</string>
+    <string name="manual_dialog_ok">Got it</string>
 
-    <!-- Плитки -->
-    <string name="tile_slot_placeholder">Запуск %1$d</string>
-    <string name="tile_content_description">Открыть: %1$s</string>
-    <string name="toast_choose_app">Выберите приложение для этой плитки</string>
-    <string name="tile_slot_1">Запуск 1</string>
-    <string name="tile_slot_2">Запуск 2</string>
-    <string name="tile_slot_3">Запуск 3</string>
-    <string name="tile_slot_4">Запуск 4</string>
-    <string name="tile_slot_5">Запуск 5</string>
-    <string name="tile_slot_6">Запуск 6</string>
-    <string name="tile_slot_7">Запуск 7</string>
-    <string name="tile_slot_8">Запуск 8</string>
+    <!-- Tiles -->
+    <string name="tile_slot_placeholder">Launch %1$d</string>
+    <string name="tile_content_description">Open: %1$s</string>
+    <string name="toast_choose_app">Choose an app for this tile</string>
+    <string name="tile_slot_1">Launch 1</string>
+    <string name="tile_slot_2">Launch 2</string>
+    <string name="tile_slot_3">Launch 3</string>
+    <string name="tile_slot_4">Launch 4</string>
+    <string name="tile_slot_5">Launch 5</string>
+    <string name="tile_slot_6">Launch 6</string>
+    <string name="tile_slot_7">Launch 7</string>
+    <string name="tile_slot_8">Launch 8</string>
 </resources>

@@ -11,3 +11,7 @@ app/build/
 *.aab
 
 .kotlin/
+keystore.properties
+keystore/
+*.jks
+*.keystore

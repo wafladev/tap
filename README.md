@@ -6,7 +6,7 @@
 
 Tap is a small Android utility that puts your favourite apps one swipe away. Pick an app inside Tap, add its tile to the Quick Settings shade, and launch it with a single tap without returning to the home screen or searching the app drawer.
 
-Tap is built with Kotlin and Jetpack Compose using Material 3. On Android 12 and newer the interface follows the system dynamic colour palette (Material You), and in dark mode it uses the dark colour scheme. The app contains no ads, no analytics, no network access and requests no permissions.
+Tap is built with Kotlin and Jetpack Compose using Material 3. On Android 12 and newer the interface follows the system dynamic colour palette (Material You), and in dark mode it uses the dark colour scheme. The app contains no ads, no analytics, no network access and requests no permissions. The interface is available in English and Russian and follows the system language by default.
 
 <p align="center">
   <img src="docs/screenshot-apps.png" alt="Tap app screen with configured slots" width="45%">
@@ -28,6 +28,12 @@ Tap runs on **Android 8.0 Oreo (API 26) and newer**. The minimum SDK is 26, the 
 
 The current build was tested on a Nothing Phone running Android 16, including the system add-tile prompt and monochrome tile icons in the Quick Settings shade. Behaviour of the add-tile prompt may vary on heavily customised vendor ROMs; in that case, add a tile manually as described below.
 
+## Languages
+
+Tap ships with two complete string sets: English in `res/values/strings.xml` (the default fallback) and Russian in `res/values-ru/strings.xml`. The active language is chosen from the system locale, so a device set to Russian shows Russian and a device set to any other language falls back to English.
+
+Android 13 and newer also expose the app language in system settings because the manifest declares `android:localeConfig="@xml/locales_config"` with the supported locales `en` and `ru`. Users can keep Tap on the system language or pick English or Russian for the app independently. Tile labels, toast messages, dialogs, snackbars and the app picker all use the same string resources.
+
 ## Features
 
 - Choose any installed app with a launcher activity. The picker supports search by app name or package name and shows each app's icon.
@@ -45,7 +51,7 @@ The current build was tested on a Nothing Phone running Android 16, including th
 
 Android requires every Quick Settings tile (`TileService`) to be declared statically in the application manifest. An app cannot create an arbitrary number of new tiles at runtime for other apps.
 
-Tap solves this with eight pre-declared tile services, `TileSlot1` through `TileSlot8`. Each slot stores the component name, package name and display label of one selected app. Choosing an app only changes the icon, label and launch target of an existing slot. Empty slots are shown as "App 1" through "App 8" (in the device language) and open Tap when tapped so the user can configure them.
+Tap solves this with eight pre-declared tile services, `TileSlot1` through `TileSlot8`. Each slot stores the component name, package name and display label of one selected app. Choosing an app only changes the icon, label and launch target of an existing slot. Empty slots are shown as "Launch 1" through "Launch 8" in English or "Запуск 1" through "Запуск 8" in Russian, and open Tap when tapped so the user can configure them.
 
 ### App selection
 
@@ -62,7 +68,7 @@ The picker queries launcher activities through `PackageManager` (`ACTION_MAIN` w
 
 On Android 13+, `StatusBarManager.requestAddTileService` opens the system dialog that asks the user to add the tile with the selected app's icon and label. The result is reported in a snackbar; if the dialog is dismissed or the request fails, Tap shows the manual dialog.
 
-On Android 8 - 12, Tap shows the manual dialog directly: open the Quick Settings shade, tap Edit, find the tile named "App N", and drag it into the active tiles. After it is added, the tile switches to the selected app's name and icon.
+On Android 8 - 12, Tap shows the manual dialog directly: open the Quick Settings shade, tap Edit, find the tile named "Launch N" (or "Запуск N" in Russian), and drag it into the active tiles. After it is added, the tile switches to the selected app's name and icon.
 
 ### Launching an app
 
@@ -70,14 +76,14 @@ When a tile is tapped, Tap resolves the stored component and builds a launcher i
 
 ### Storage
 
-Slot assignments are stored in `SharedPreferences` under the name `quick_launch_slots`. Each slot uses three keys for the package name, activity name and cached label. After every change Tap refreshes the affected tile through `TileService.requestListeningState`.
+Slot assignments are stored in `SharedPreferences` under the name `tap_slots`. Each slot uses three keys for the package name, activity name and cached label. On first access Tap copies any existing assignments from the legacy `quick_launch_slots` file and clears it, so updating from the earlier internal naming keeps configured slots. After every change Tap refreshes the affected tile through `TileService.requestListeningState`.
 
 ## How to use
 
 1. Open Tap and tap **Add app**.
 2. Choose an app from the list. The first free tile slot is assigned automatically.
 3. On Android 13+, confirm the system dialog to add the tile to Quick Settings. If the dialog was dismissed, tap **Add to shade** on the app card again.
-4. On Android 8 - 12, or when adding manually: open the Quick Settings shade, tap Edit, find the tile named "App N" and drag it into the active tiles.
+4. On Android 8 - 12, or when adding manually: open the Quick Settings shade, tap Edit, find the tile named "Launch N" (or "Запуск N" in Russian) and drag it into the active tiles.
 5. Tap the tile in the shade to launch the app.
 
 To change the app in a slot, tap **Replace**. To free a slot, tap the remove button; the snackbar offers **Undo**.
@@ -86,13 +92,13 @@ To change the app in a slot, tap **Replace**. To free a slot, tap the remove but
 
 Prebuilt APKs are attached to the Releases page of this repository.
 
-Download the latest `Tap-0.1.apk` and install it on the device, or use ADB:
+Download the latest `Tap-0.2.apk` and install it on the device, or use ADB:
 
 ```powershell
-adb install -r Tap-0.1.apk
+adb install -r Tap-0.2.apk
 ```
 
-The published APK is signed with the Android debug key, which is normal for development builds. Because of that, installing a future build signed with a different key may require uninstalling the previous copy first.
+Starting with 0.2, release APKs are signed with the project's private release key, which is configured as described under Release signing. The earlier 0.1 APK was signed with the Android debug key, so installing 0.2 over 0.1 requires uninstalling the old copy first. In general, builds signed with different keys cannot replace each other.
 
 The application ID is `dev.wafla.tap`. It is separate from the earlier `dev.wafla.quicklaunch` package, so both can be installed side by side.
 
@@ -121,6 +127,36 @@ Run lint with:
 
 The build uses Gradle 9.6.0 and Android Gradle Plugin 9.5.3.
 
+### Release signing
+
+Release builds read signing credentials from `keystore.properties` in the project root. The file and the `keystore/` directory are ignored by Git and must never be committed. `keystore.properties.example` shows the expected format:
+
+```properties
+storeFile=keystore/tap-release.jks
+storePassword=change-me
+keyAlias=tap
+keyPassword=change-me
+```
+
+To create a new release key with the JDK tools:
+
+```powershell
+New-Item -ItemType Directory -Force keystore
+& 'C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe' -genkeypair -v `
+  -keystore keystore/tap-release.jks -alias tap -keyalg RSA -keysize 4096 `
+  -validity 10000 -storetype PKCS12
+```
+
+Then copy `keystore.properties.example` to `keystore.properties`, fill in the passwords and the relative keystore path. Back up both files: losing the release key means future builds cannot update existing installations.
+
+Build the signed release APK:
+
+```powershell
+.\gradlew.bat assembleRelease --offline
+```
+
+The signed APK is written to `app/build/outputs/apk/release/app-release.apk`. If `keystore.properties` is absent, the release variant is built unsigned and the debug build still works without any signing secrets.
+
 ## Project structure
 
 ```text
@@ -141,20 +177,24 @@ app/
       ui/
         AppPickerScreen.kt             Searchable app picker
         HomeScreen.kt                  Slot cards, empty state, manual dialog
-        QuickLaunchApp.kt              Application state and navigation
-        QuickLaunchTheme.kt            Material 3 theme with dynamic colours
+        TapApp.kt                      Application state and navigation
+        TapTheme.kt                    Material 3 theme with dynamic colours
     res/
       drawable/                        Vector icons, including the adaptive icon layers
       mipmap-anydpi-v26/               Adaptive launcher icon
       mipmap-anydpi-v33/               Adaptive launcher icon with monochrome layer
-      values/                          Strings, colours, theme
+      values/                          English strings (default), colours, theme
       values-night/                    Dark theme
+      values-ru/                       Russian strings
+      xml/locales_config.xml           Supported locales for Android 13+ app language
 artwork/
   tap-logo.svg                         Source logo
 docs/
   logo.png                             Logo used in this README
   screenshot-apps.png                  Screenshot of the app slots screen
   screenshot-tiles.png                 Screenshot of the tiles in Quick Settings
+keystore.properties.example            Template for local release signing credentials
+LICENSE                                MIT license
 ```
 
 ## Technical details
@@ -162,11 +202,13 @@ docs/
 - Language: Kotlin 2.4.21.
 - UI: Jetpack Compose with Material 3 (Compose BOM 2026.12.00), `androidx.activity:activity-compose` 1.13.1, `androidx.core:core-ktx` 1.19.1.
 - SDK levels: `minSdk 26`, `targetSdk 37`, `compileSdk 37` with minor API level 1.
-- Version: `versionName "0.1"`, `versionCode 2`.
+- Version: `versionName "0.2"`, `versionCode 3`.
 - Package and namespace: `dev.wafla.tap`.
 - Permissions: none. Tap does not request internet access.
-- Storage: local `SharedPreferences` only (`quick_launch_slots`).
-- Launcher icon: adaptive icon based on `artwork/tap-logo.svg`, with a black background, a dark rounded plaque containing the figure and the "tap" wordmark, and a separate monochrome layer for themed icons on Android 13+.
+- Storage: local `SharedPreferences` only (`tap_slots`, with one-time migration from `quick_launch_slots`).
+- Languages: English (default) and Russian, selected from the system locale; per-app language selection on Android 13+ through `res/xml/locales_config.xml`.
+- Launcher icon: adaptive icon based on `artwork/tap-logo.svg`, with a black background, a dark rounded plaque containing the figure and the "tap" wordmark, and a separate monochrome layer for themed icons on Android 13+. Empty tile placeholders use the figure silhouette from the same logo.
+- Release signing: optional local signing config read from `keystore.properties`; credentials and keystore files are excluded from version control.
 
 ## Known limitations
 
@@ -174,3 +216,7 @@ docs/
 - One app is listed once in the picker, even if it has several launcher activities.
 - The system add-tile prompt is available only on Android 13+. Older versions use manual placement.
 - Some vendor ROMs customise the Quick Settings edit screen or the add-tile dialog, so the exact steps and labels may differ.
+
+## License
+
+Tap is released under the MIT License. See [LICENSE](LICENSE) for the full text.

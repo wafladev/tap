@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 
 /** Material 3 / Material You: системные динамические цвета на Android 12+. */
 @Composable
-fun QuickLaunchTheme(content: @Composable () -> Unit) {
+fun TapTheme(content: @Composable () -> Unit) {
     val darkTheme = isSystemInDarkTheme()
     val context = LocalContext.current
     val colorScheme = when {

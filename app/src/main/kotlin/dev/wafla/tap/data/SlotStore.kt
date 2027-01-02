@@ -1,14 +1,33 @@
 package dev.wafla.tap.data
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.core.content.edit
 
 /** Хранилище соответствия «слот → приложение». */
 object SlotStore {
-    private const val PREFS_NAME = "quick_launch_slots"
+    private const val PREFS_NAME = "tap_slots"
+    private const val LEGACY_PREFS_NAME = "quick_launch_slots"
+    private const val KEY_MIGRATED = "migrated_from_quick_launch"
 
-    private fun prefs(context: Context) =
-        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private fun prefs(context: Context): SharedPreferences {
+        val appContext = context.applicationContext
+        val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        if (!prefs.contains(KEY_MIGRATED)) {
+            val legacy = appContext.getSharedPreferences(LEGACY_PREFS_NAME, Context.MODE_PRIVATE)
+            val legacyValues = legacy.all
+            prefs.edit {
+                for ((key, value) in legacyValues) {
+                    if (value is String) putString(key, value)
+                }
+                putBoolean(KEY_MIGRATED, true)
+            }
+            if (legacyValues.isNotEmpty()) {
+                legacy.edit { clear() }
+            }
+        }
+        return prefs
+    }
 
     private fun keyPackage(index: Int) = "slot_${index}_package"
     private fun keyActivity(index: Int) = "slot_${index}_activity"

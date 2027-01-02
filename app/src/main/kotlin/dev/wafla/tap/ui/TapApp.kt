@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 private const val RESULT_DIALOG_DISMISSED = 3
 
 @Composable
-fun QuickLaunchApp() {
+fun TapApp() {
     val context = LocalContext.current
     val resources = LocalResources.current
     val snackbarHostState = remember { SnackbarHostState() }
